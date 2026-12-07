@@ -1,0 +1,54 @@
+@page "{id}"
+@model BinusMarketplace.WebClient.Pages.EditProductModel
+@{
+    ViewData["Title"] = "Edit Product Information";
+}
+
+<main class="page-shell" id="editRoot" data-product-id="@Model.ProductId">
+    <div class="top-nav-row" style="max-width: 680px; margin: 0 auto 18px;">
+        <a class="btn btn-ghost" href="/">← Back to My Listings</a>
+    </div>
+
+    <section class="card form-card">
+        <h1 id="editHeading" class="card-title">Edit Product Information</h1>
+
+        <div id="editLoading" style="text-align: center; padding: 24px; color: var(--text-muted);">Memuat data produk...</div>
+
+        <form id="editProductForm" aria-labelledby="editHeading" hidden novalidate>
+            <div class="field" id="managePhotosField">
+                <label for="addPhotoInput">Manage Photos (Max 10)</label>
+                <div id="managePhotoGrid" class="photo-manage-grid"></div>
+                <input type="file" id="addPhotoInput" class="visually-hidden" multiple accept=".jpg,.jpeg,.png" aria-describedby="managePhotoHelp managePhotoErr" />
+                <div id="managePhotoHelp" class="field-help">Click the X to delete a photo, or click "+ Add Photo" to upload more.</div>
+                <div id="managePhotoErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="editItemName">Item Name</label>
+                <input type="text" id="editItemName" name="Name" maxlength="150" required aria-describedby="editNameErr" />
+                <div id="editNameErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="editItemPrice">Price (IDR)</label>
+                <input type="text" id="editItemPrice" name="Price" inputmode="numeric" required aria-describedby="editPriceErr" />
+                <div id="editPriceErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="editItemDesc">Description</label>
+                <textarea id="editItemDesc" name="Description" maxlength="2000" required aria-describedby="editDescErr"></textarea>
+                <div id="editDescErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="form-actions-2">
+                <button type="submit" id="saveProductBtn" class="btn btn-primary">Save Changes</button>
+                <a id="cancelEditBtn" class="btn btn-ghost" href="/ProductDetail/@Model.ProductId">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/edit-product.js" asp-append-version="true"></script>
+}

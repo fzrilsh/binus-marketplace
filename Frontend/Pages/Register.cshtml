@@ -1,0 +1,82 @@
+@page
+@model BinusMarketplace.WebClient.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register Account";
+}
+
+<main class="auth-shell">
+    <section class="card auth-card auth-card-wide">
+        <h1 id="registerHeading" class="card-title">Register Account</h1>
+
+        <form id="registerForm" aria-labelledby="registerHeading" novalidate>
+            <div class="field">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" name="Username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-describedby="regUsernameErr" />
+                <div id="regUsernameErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field">
+                    <label for="regFirstName">First Name</label>
+                    <input type="text" id="regFirstName" name="FirstName" autocomplete="given-name" required aria-describedby="regFirstNameErr" />
+                    <div id="regFirstNameErr" class="field-error" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                    <label for="regLastName">Last Name</label>
+                    <input type="text" id="regLastName" name="LastName" autocomplete="family-name" required aria-describedby="regLastNameErr" />
+                    <div id="regLastNameErr" class="field-error" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="Password" autocomplete="new-password" required aria-describedby="regPasswordErr" />
+                <div id="regPasswordErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="regRetypePassword">Re-type Password</label>
+                <input type="password" id="regRetypePassword" name="ConfirmPassword" autocomplete="new-password" required aria-describedby="regRetypeErr" />
+                <div id="regRetypeErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field">
+                    <label for="regBirthDate">Birth of Date (BOD)</label>
+                    <input type="date" id="regBirthDate" name="BirthDate" autocomplete="bday" required aria-describedby="regBirthDateErr" />
+                    <div id="regBirthDateErr" class="field-error" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                    <label for="regGender">Gender</label>
+                    <select id="regGender" name="Gender" required aria-describedby="regGenderErr">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <div id="regGenderErr" class="field-error" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="regPhone">Phone Number</label>
+                <input type="text" id="regPhone" name="PhoneNumber" inputmode="numeric" autocomplete="tel" required aria-describedby="regPhoneErr" />
+                <div id="regPhoneErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="regAddress">Address</label>
+                <textarea id="regAddress" name="Address" autocomplete="street-address" required aria-describedby="regAddressErr"></textarea>
+                <div id="regAddressErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Register</button>
+        </form>
+
+        <div style="margin-top: 12px;">
+            <a class="btn btn-outline btn-block" href="/Login">Back to Login</a>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/register.js" asp-append-version="true"></script>
+}

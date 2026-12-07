@@ -1,0 +1,95 @@
+@page
+@model BinusMarketplace.WebClient.Pages.EditProfileModel
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<main class="page-shell">
+    <div class="top-nav-row" style="max-width: 680px; margin: 0 auto 18px;">
+        <a class="btn btn-ghost" href="/">← Back to Home</a>
+    </div>
+
+    <section class="card form-card">
+        <h1 class="card-title">Edit Profile</h1>
+
+        <div id="profileLoading" style="text-align: center; padding: 24px; color: var(--text-muted);">Memuat profil...</div>
+
+        <div id="profileFormsWrap" hidden>
+            <form id="personalInfoForm" aria-labelledby="personalInfoHeading" novalidate>
+                <div class="field" id="photoField">
+                    <div class="profile-avatar-row">
+                        <img id="profileAvatarPreview" class="profile-avatar-preview" src="/images/default-avatar.svg" alt="Profile Avatar" />
+                        <div>
+                            <button type="button" id="changePhotoBtn" class="btn btn-ghost">Change Photo</button>
+                            <input type="file" id="profilePhotoInput" class="visually-hidden" accept=".jpg,.jpeg,.png" aria-describedby="photoHelp photoErr" />
+                            <div id="photoHelp" class="field-help">Format: JPG, PNG. Max size: 2MB.</div>
+                            <div id="photoErr" class="field-error" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="personalInfoHeading" class="profile-section-heading">Personal Information</h2>
+
+                <div class="field">
+                    <label for="profUsername">Username <span class="label-note">* Cannot be changed</span></label>
+                    <input type="text" id="profUsername" readonly disabled />
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label for="profFirstName">First Name</label>
+                        <input type="text" id="profFirstName" name="FirstName" autocomplete="given-name" required aria-describedby="profFirstNameErr" />
+                        <div id="profFirstNameErr" class="field-error" aria-live="polite"></div>
+                    </div>
+                    <div class="field">
+                        <label for="profLastName">Last Name</label>
+                        <input type="text" id="profLastName" name="LastName" autocomplete="family-name" aria-describedby="profLastNameErr" />
+                        <div id="profLastNameErr" class="field-error" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="profPhone">Phone Number</label>
+                    <input type="text" id="profPhone" name="PhoneNumber" inputmode="numeric" autocomplete="tel" required aria-describedby="profPhoneErr" />
+                    <div id="profPhoneErr" class="field-error" aria-live="polite"></div>
+                </div>
+
+                <div class="field">
+                    <label for="profAddress">Address</label>
+                    <textarea id="profAddress" name="Address" autocomplete="street-address" required aria-describedby="profAddressErr"></textarea>
+                    <div id="profAddressErr" class="field-error" aria-live="polite"></div>
+                </div>
+
+                <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-block">Save Profile Changes</button>
+            </form>
+
+            <form id="resetPasswordForm" aria-labelledby="resetPasswordHeading" style="margin-top: 26px;" novalidate>
+                <h2 id="resetPasswordHeading" class="profile-section-heading">Reset Password</h2>
+
+                <div class="field">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="CurrentPassword" placeholder="Enter your current password" autocomplete="current-password" required aria-describedby="curPassErr" />
+                    <div id="curPassErr" class="field-error" aria-live="polite"></div>
+                </div>
+
+                <div class="field">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="NewPassword" placeholder="Enter new password" autocomplete="new-password" required aria-describedby="newPassErr" />
+                    <div id="newPassErr" class="field-error" aria-live="polite"></div>
+                </div>
+
+                <div class="field">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" name="ConfirmNewPassword" placeholder="Re-type new password" autocomplete="new-password" required aria-describedby="confirmNewPassErr" />
+                    <div id="confirmNewPassErr" class="field-error" aria-live="polite"></div>
+                </div>
+
+                <button type="submit" id="updatePasswordBtn" class="btn btn-dark-purple btn-block">Update Password</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/edit-profile.js" asp-append-version="true"></script>
+}

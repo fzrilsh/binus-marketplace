@@ -1,0 +1,49 @@
+@page
+@model BinusMarketplace.WebClient.Pages.CreateListingModel
+@{
+    ViewData["Title"] = "Create New Listing";
+}
+
+<main class="page-shell">
+    <div class="top-nav-row" style="max-width: 680px; margin: 0 auto 18px;">
+        <a class="btn btn-ghost" href="/">← Cancel</a>
+    </div>
+
+    <section class="card form-card">
+        <h1 id="createHeading" class="card-title">Create New Listing</h1>
+
+        <form id="createListingForm" aria-labelledby="createHeading" novalidate>
+            <div class="field">
+                <label for="photosInput">Upload Photos (Min 1, Max 10)</label>
+                <input type="file" id="photosInput" name="Photos" multiple accept=".jpg,.jpeg,.png" aria-describedby="photosHelp photosErr" />
+                <div id="photosHelp" class="field-help">Format: JPG, PNG</div>
+                <div id="photosPreview" class="photo-manage-grid" style="margin-top: 10px;"></div>
+                <div id="photosErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="itemName">Item Name</label>
+                <input type="text" id="itemName" name="Name" placeholder="e.g. Mechanical Keyboard" maxlength="150" required aria-describedby="itemNameErr" />
+                <div id="itemNameErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="itemPrice">Price (IDR)</label>
+                <input type="text" id="itemPrice" name="Price" inputmode="numeric" placeholder="0" required aria-describedby="itemPriceErr" />
+                <div id="itemPriceErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="itemDescription">Description</label>
+                <textarea id="itemDescription" name="Description" placeholder="Describe the item's condition, features, etc." maxlength="2000" required aria-describedby="itemDescErr"></textarea>
+                <div id="itemDescErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" id="submitListingBtn" class="btn btn-primary btn-block">Submit Listing</button>
+        </form>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/create-listing.js" asp-append-version="true"></script>
+}

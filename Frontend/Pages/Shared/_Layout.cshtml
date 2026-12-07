@@ -1,0 +1,90 @@
+@using BinusMarketplace.WebClient.Services
+@{
+    var isAuthenticated = !string.IsNullOrEmpty(Context.Request.Cookies[SessionCookie.Name]);
+    var avatarCookie = Context.Request.Cookies[SessionCookie.AvatarName] ?? string.Empty;
+    var avatarSrc = string.IsNullOrWhiteSpace(avatarCookie)
+        ? "/images/default-avatar.svg"
+        : (avatarCookie.StartsWith("/uploads/") ? "/media/" + avatarCookie.Substring("/uploads/".Length) : avatarCookie);
+}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Binus Marketplace</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-link" href="/">
+                <span class="brand-badge">BM</span>
+                <span>Binus Marketplace</span>
+            </a>
+
+            @if (isAuthenticated)
+            {
+                <div class="topbar-actions">
+                    <div class="nav-icon-wrap">
+                        <button type="button" class="bell-btn" id="bellBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifDropdown">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 22a2.2 2.2 0 0 0 2.15-1.75h-4.3A2.2 2.2 0 0 0 12 22Zm6.5-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a2 2 0 1 0-4 0v.68C7.13 5.36 5.5 7.92 5.5 11v5l-1.8 1.8a.5.5 0 0 0 .35.85h15.9a.5.5 0 0 0 .35-.85L18.5 16Z" />
+                            </svg>
+                            <span class="bell-badge" id="bellBadge" hidden>0</span>
+                        </button>
+                        <div class="dropdown-panel notif-menu" id="notifDropdown" hidden>
+                            <div class="notif-header">
+                                <span>Notifications</span>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                <div class="notif-empty">Memuat notifikasi...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-icon-wrap">
+                        <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Account menu" aria-expanded="false" aria-controls="profileDropdown">
+                            <img id="navAvatarImg" src="@avatarSrc" alt="User Avatar" />
+                        </button>
+                        <div class="dropdown-panel profile-menu" id="profileDropdown" hidden>
+                            <a class="profile-menu-item" href="/EditProfile">Edit Profile</a>
+                            <div class="profile-menu-divider"></div>
+                            <button type="button" class="profile-menu-item" id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </header>
+
+    <div id="toastStack" class="toast-stack" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+    <dialog id="alertDialog" class="bm-dialog" aria-labelledby="alertDialogTitle">
+        <h1 id="alertDialogTitle" class="bm-dialog-title">Informasi</h1>
+        <p id="alertDialogMessage" class="bm-dialog-message"></p>
+        <div class="bm-dialog-actions">
+            <form method="dialog">
+                <button type="submit" value="ok" class="btn btn-primary" autofocus>OK</button>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="confirmDialog" class="bm-dialog" aria-labelledby="confirmDialogTitle">
+        <h1 id="confirmDialogTitle" class="bm-dialog-title">Konfirmasi</h1>
+        <p id="confirmDialogMessage" class="bm-dialog-message"></p>
+        <form method="dialog" class="bm-dialog-actions">
+            <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Cancel</button>
+            <button type="submit" value="confirm" id="confirmDialogOk" class="btn btn-danger">Confirm</button>
+        </form>
+    </dialog>
+
+    @RenderBody()
+
+    <script src="~/js/format.js" asp-append-version="true"></script>
+    @if (isAuthenticated)
+    {
+        <script src="~/js/navbar.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

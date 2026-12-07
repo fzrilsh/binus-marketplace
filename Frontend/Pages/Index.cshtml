@@ -1,0 +1,50 @@
+@page
+@model BinusMarketplace.WebClient.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<main class="page-shell">
+    <section class="section-block" aria-labelledby="myListingsTitle">
+        <div class="section-header">
+            <h1 id="myListingsTitle" class="section-title">My Listings</h1>
+            <a class="btn btn-primary" href="/CreateListing">+ Create Listing</a>
+        </div>
+
+        <search class="search-wrap">
+            <form id="mySearchForm">
+                <label class="visually-hidden" for="mySearchInput">Search in My Listings</label>
+                <input type="search" id="mySearchInput" class="search-input" placeholder="Search in My Listings..." autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+            </form>
+        </search>
+
+        <div id="myListingsGrid" class="product-grid">
+            <div class="grid-empty">Memuat daftar produk Anda...</div>
+        </div>
+
+        <nav id="myListingsPagination" class="pagination" aria-label="My Listings Pagination"></nav>
+    </section>
+
+    <section class="section-block" aria-labelledby="marketplaceTitle">
+        <div class="section-header">
+            <h2 id="marketplaceTitle" class="section-title">Marketplace</h2>
+        </div>
+
+        <search class="search-wrap">
+            <form id="marketplaceSearchForm">
+                <label class="visually-hidden" for="marketplaceSearchInput">Search items in Marketplace</label>
+                <input type="search" id="marketplaceSearchInput" class="search-input" placeholder="Search items in Marketplace..." autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+            </form>
+        </search>
+
+        <div id="marketplaceGrid" class="product-grid">
+            <div class="grid-empty">Memuat katalog marketplace...</div>
+        </div>
+
+        <nav id="marketplacePagination" class="pagination" aria-label="Marketplace Pagination"></nav>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/home.js" asp-append-version="true"></script>
+}

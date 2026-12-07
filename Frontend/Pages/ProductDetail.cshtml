@@ -1,0 +1,68 @@
+@page "{id}"
+@model BinusMarketplace.WebClient.Pages.ProductDetailModel
+@{
+    ViewData["Title"] = "Product Detail";
+}
+
+<main class="page-shell" id="detailRoot" data-product-id="@Model.ProductId">
+    <div class="top-nav-row" style="max-width: 780px; margin: 0 auto 18px;">
+        <a id="backLink" class="btn btn-ghost" href="/">← Back to Marketplace</a>
+        <div id="sellerHeaderActions" style="display: none; gap: 10px;">
+            <button type="button" id="markSoldBtn" class="btn btn-success">Mark as Sold</button>
+            <button type="button" id="deleteProductBtn" class="btn btn-danger">Delete Product</button>
+        </div>
+    </div>
+
+    <article class="detail-card" id="detailCard">
+        <div id="detailLoading" style="text-align: center; padding: 36px; color: var(--text-muted);">Memuat detail produk...</div>
+
+        <div id="detailContent" hidden>
+            <div id="editBtnWrap" class="detail-edit-wrap" hidden>
+                <a id="editProductLink" class="btn btn-ghost" href="#">✎ Edit Product</a>
+            </div>
+
+            <div class="gallery-main">
+                <img id="mainProductImg" src="/images/placeholder.svg" alt="Product" />
+            </div>
+
+            <div id="galleryThumbs" class="gallery-thumbs"></div>
+
+            <div class="detail-title-row">
+                <h1 id="detailTitle" class="detail-title"></h1>
+                <span id="detailSoldBadge" class="detail-sold-pill" hidden>SOLD</span>
+            </div>
+
+            <p id="detailPrice" class="detail-price"></p>
+            <p id="detailDescription" class="detail-description"></p>
+
+            <div id="sellerBox" class="seller-box" hidden>
+                <img id="sellerAvatarImg" class="seller-avatar" src="/images/default-avatar.svg" alt="Seller" />
+                <div>
+                    <div id="sellerName" class="seller-name"></div>
+                    <div id="sellerActive" class="seller-active"></div>
+                </div>
+            </div>
+
+            <section class="comments-section" aria-labelledby="commentsHeading">
+                <h2 id="commentsHeading" class="comments-title">Comments</h2>
+
+                <form id="commentForm" novalidate>
+                    <div class="comment-form-row">
+                        <div class="comment-input-wrap" id="commentInputWrap">
+                            <label class="visually-hidden" for="commentInput">Comment</label>
+                            <input type="text" id="commentInput" maxlength="500" placeholder="Ask a question about this item..." aria-describedby="commentErr" />
+                            <div id="commentErr" class="field-error" aria-live="polite"></div>
+                        </div>
+                        <button type="submit" id="commentSubmitBtn" class="btn btn-primary">Post</button>
+                    </div>
+                </form>
+
+                <div id="commentList" class="comment-list"></div>
+            </section>
+        </div>
+    </article>
+</main>
+
+@section Scripts {
+    <script src="~/js/product-detail.js" asp-append-version="true"></script>
+}

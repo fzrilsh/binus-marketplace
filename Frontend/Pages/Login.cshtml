@@ -1,0 +1,35 @@
+@page
+@model BinusMarketplace.WebClient.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<main class="auth-shell">
+    <section class="card auth-card">
+        <h1 id="loginHeading" class="card-title">Login to BM</h1>
+
+        <form id="loginForm" aria-labelledby="loginHeading" novalidate>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="Username" placeholder="Enter username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required aria-describedby="usernameErr" />
+                <div id="usernameErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="Password" placeholder="Enter password" autocomplete="current-password" enterkeyhint="done" required aria-describedby="passwordErr" />
+                <div id="passwordErr" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <a class="btn btn-outline btn-block" href="/Register">Register New Account</a>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
