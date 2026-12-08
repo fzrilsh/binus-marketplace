@@ -1,12 +1,3 @@
--- =======================================================================
--- BINUS MARKETPLACE DATABASE SCRIPT (DDL + DML SEEDING)
--- SQL Server / Azure SQL Edge Compatible
--- =======================================================================
-
--- =======================================================================
--- 1. TABLE: MsUser
--- Menyimpan data pengguna (pembeli dan penjual).
--- =======================================================================
 CREATE TABLE [MsUser] (
     [IdUser] NVARCHAR(36) NOT NULL,
     [Username] NVARCHAR(50) NOT NULL,
@@ -31,10 +22,6 @@ CREATE TABLE [MsUser] (
 
 CREATE UNIQUE INDEX [IX_MsUser_Username] ON [MsUser] ([Username]);
 
--- =======================================================================
--- 2. TABLE: MsProduct
--- Menyimpan data produk yang dijual oleh pengguna.
--- =======================================================================
 CREATE TABLE [MsProduct] (
     [IdProduct] NVARCHAR(36) NOT NULL,
     [IdSeller] NVARCHAR(36) NOT NULL,
@@ -56,10 +43,6 @@ CREATE INDEX [IX_MsProduct_IdSeller] ON [MsProduct] ([IdSeller]);
 CREATE INDEX [IX_MsProduct_Name] ON [MsProduct] ([Name]);
 CREATE INDEX [IX_MsProduct_IsSold_Stsrc] ON [MsProduct] ([IsSold], [Stsrc]);
 
--- =======================================================================
--- 3. TABLE: TrProductImage
--- Menyimpan 1 sampai 10 gambar untuk setiap produk.
--- =======================================================================
 CREATE TABLE [TrProductImage] (
     [IdProductImage] NVARCHAR(36) NOT NULL,
     [IdProduct] NVARCHAR(36) NOT NULL,
@@ -74,10 +57,6 @@ CREATE TABLE [TrProductImage] (
 
 CREATE INDEX [IX_TrProductImage_IdProduct_SortOrder] ON [TrProductImage] ([IdProduct], [SortOrder]);
 
--- =======================================================================
--- 4. TABLE: TrComment
--- Menyimpan komentar tanya-jawab pada produk.
--- =======================================================================
 CREATE TABLE [TrComment] (
     [IdComment] NVARCHAR(36) NOT NULL,
     [IdProduct] NVARCHAR(36) NOT NULL,
@@ -94,10 +73,6 @@ CREATE TABLE [TrComment] (
 CREATE INDEX [IX_TrComment_IdProduct_Datein] ON [TrComment] ([IdProduct], [Datein]);
 CREATE INDEX [IX_TrComment_IdUser] ON [TrComment] ([IdUser]);
 
--- =======================================================================
--- 5. TABLE: TrNotification
--- Menyimpan notifikasi pesan masuk untuk penjual.
--- =======================================================================
 CREATE TABLE [TrNotification] (
     [IdNotification] NVARCHAR(36) NOT NULL,
     [IdRecipient] NVARCHAR(36) NOT NULL,
@@ -121,14 +96,6 @@ CREATE INDEX [IX_TrNotification_IdSender] ON [TrNotification] ([IdSender]);
 CREATE INDEX [IX_TrNotification_IdProduct] ON [TrNotification] ([IdProduct]);
 CREATE INDEX [IX_TrNotification_IdComment] ON [TrNotification] ([IdComment]);
 
--- =======================================================================
--- 6. SEED DATA: MsUser
--- Password default:
---   steven_alokie25 -> steven123
---   john_doe        -> johndoe123
---   alex_b          -> alex123
---   jane_s          -> jane123
--- =======================================================================
 INSERT INTO [MsUser] ([IdUser], [Username], [FirstName], [LastName], [PasswordHash], [BirthDate], [Gender], [PhoneNumber], [Address], [AvatarUrl], [LastLoginAt], [FailedLoginAttempts], [LockoutEndAt], [Stsrc], [Datein], [Userin], [Dateup], [Userup])
 VALUES
 ('11111111-1111-1111-1111-111111111111', 'steven_alokie25', 'Steven', 'Alokie', 'AQAAAAIAAYagAAAAEEhXh8oNN6/w0o5IeAh+l/EVGOX2vQaIZ9pNz/WIOXa1zI2p+P4ll6SBH9lgGG6PeA==', '2002-05-14', 'Male', '081234567890', 'Jl. Daan mogot Blok G No. 77', '/uploads/avatars/steven.jpg', DATEADD(MINUTE, -5, GETUTCDATE()), 0, NULL, 1, DATEADD(DAY, -10, GETUTCDATE()), 'SYSTEM', NULL, NULL),
@@ -136,9 +103,6 @@ VALUES
 ('33333333-3333-3333-3333-333333333333', 'alex_b', 'Alex', 'B', 'AQAAAAIAAYagAAAAEDi1PyTfX98xm4zjV05Oa2bLEjZNwxut2L+Ytn+QdUX1xBf3oBxkhg790VOH1O7tzg==', '2001-08-09', 'Male', '081355551234', 'Jl. Kemanggisan Ilir No. 12, Jakarta Barat', '/uploads/avatars/alex.jpg', DATEADD(HOUR, -1, GETUTCDATE()), 0, NULL, 1, DATEADD(DAY, -8, GETUTCDATE()), 'SYSTEM', NULL, NULL),
 ('44444444-4444-4444-4444-444444444444', 'jane_s', 'Jane', 'S', 'AQAAAAIAAYagAAAAEBeTOsIl6Yb3xF5BC66Q3THlwCZqgHVI4lc0JkzfO268c93wE3yHyg6g3pzblYNMlg==', '2002-11-03', 'Female', '081988884321', 'Jl. Palmerah Barat No. 45, Jakarta Selatan', '/uploads/avatars/jane.jpg', DATEADD(MINUTE, -30, GETUTCDATE()), 0, NULL, 1, DATEADD(DAY, -7, GETUTCDATE()), 'SYSTEM', NULL, NULL);
 
--- =======================================================================
--- 7. SEED DATA: MsProduct (16 Produk)
--- =======================================================================
 INSERT INTO [MsProduct] ([IdProduct], [IdSeller], [Name], [Price], [Description], [IsSold], [SoldAt], [Stsrc], [Datein], [Userin], [Dateup], [Userup])
 VALUES
 ('aaaa0001-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Raket Padel Hirostar Alien Pro', 2500000.00, 'Raket padel Hirostar Alien Pro (Tolito Aguirre Signature) dirancang khusus untuk pemain agresif yang ingin mendominasi area net. Kondisi pre-loved terawat.', 0, NULL, 1, DATEADD(MINUTE, -10, GETUTCDATE()), '11111111-1111-1111-1111-111111111111', NULL, NULL),
@@ -158,9 +122,6 @@ VALUES
 ('bbbb0013-0000-0000-0000-000000000013', '33333333-3333-3333-3333-333333333333', 'Fujifilm X-T30 Body Only Silver', 9500000.00, 'Kamera mirrorless Fujifilm X-T30 sensor 26MP, shutter count rendah, bonus 2 baterai.', 0, NULL, 1, DATEADD(MINUTE, -110, GETUTCDATE()), '33333333-3333-3333-3333-333333333333', NULL, NULL),
 ('bbbb0014-0000-0000-0000-000000000014', '22222222-2222-2222-2222-222222222222', 'Herschel Little America Backpack', 950000.00, 'Tas ransel laptop 15 inch warna Navy Tan, bahan kuat dan kompartemen padded.', 0, NULL, 1, DATEADD(MINUTE, -120, GETUTCDATE()), '22222222-2222-2222-2222-222222222222', NULL, NULL);
 
--- =======================================================================
--- 8. SEED DATA: TrProductImage (22 Gambar)
--- =======================================================================
 INSERT INTO [TrProductImage] ([IdProductImage], [IdProduct], [ImageUrl], [SortOrder], [Stsrc], [Datein], [Userin])
 VALUES
 ('10000001-0000-0000-0000-000000000001', 'aaaa0001-0000-0000-0000-000000000001', '/uploads/products/padel-hirostar-1.jpg', 0, 1, GETUTCDATE(), '11111111-1111-1111-1111-111111111111'),
@@ -186,9 +147,6 @@ VALUES
 ('20000013-0000-0000-0000-000000000001', 'bbbb0013-0000-0000-0000-000000000013', '/uploads/products/camera-fuji-1.jpg', 0, 1, GETUTCDATE(), '33333333-3333-3333-3333-333333333333'),
 ('20000014-0000-0000-0000-000000000001', 'bbbb0014-0000-0000-0000-000000000014', '/uploads/products/backpack-herschel-1.jpg', 0, 1, GETUTCDATE(), '22222222-2222-2222-2222-222222222222');
 
--- =======================================================================
--- 9. SEED DATA: TrComment
--- =======================================================================
 INSERT INTO [TrComment] ([IdComment], [IdProduct], [IdUser], [Message], [Stsrc], [Datein], [Userin])
 VALUES
 ('cccc0001-0000-0000-0000-000000000001', 'bbbb0001-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Is this still available?', 1, DATEADD(MINUTE, -45, GETUTCDATE()), '11111111-1111-1111-1111-111111111111'),
@@ -196,9 +154,6 @@ VALUES
 ('cccc0003-0000-0000-0000-000000000003', 'aaaa0001-0000-0000-0000-000000000001', '33333333-3333-3333-3333-333333333333', 'Can the price be negotiated to 2000k? I want to buy the racket.', 1, DATEADD(MINUTE, -2, GETUTCDATE()), '33333333-3333-3333-3333-333333333333'),
 ('cccc0004-0000-0000-0000-000000000004', 'aaaa0001-0000-0000-0000-000000000001', '44444444-4444-4444-4444-444444444444', 'Halo, apakah barang ini masih ada? Saya butuh secepatnya. Tolong kabari ya, terima kasih banyak!', 1, DATEADD(HOUR, -1, GETUTCDATE()), '44444444-4444-4444-4444-444444444444');
 
--- =======================================================================
--- 10. SEED DATA: TrNotification
--- =======================================================================
 INSERT INTO [TrNotification] ([IdNotification], [IdRecipient], [IdSender], [IdProduct], [IdComment], [MessagePreview], [IsRead], [Stsrc], [Datein], [Userin])
 VALUES
 ('dddd0001-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333333', 'aaaa0001-0000-0000-0000-000000000001', 'cccc0003-0000-0000-0000-000000000003', 'Can the price be negotiated to 2000k? I want to buy the racket.', 0, 1, DATEADD(MINUTE, -2, GETUTCDATE()), '33333333-3333-3333-3333-333333333333'),
