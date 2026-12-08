@@ -8,7 +8,7 @@ Platform e-commerce berbasis ASP.NET Core .NET 8 dengan arsitektur Separation of
 - `Frontend/`: Aplikasi WebClient (ASP.NET Core Razor Pages + proxy API, tanpa akses langsung ke database dan tanpa Bootstrap).
 - `Backend/`: Aplikasi REST API (ASP.NET Core Web API + EF Core + JWT Authentication + upload media ke `wwwroot/uploads/`).
 - `Database/QUERY CREATE TABLE N INSERT DATA.sql`: Script DDL pembuatan tabel dan DML seeding data awal.
-- `ERD/`: Dokumen Entity Relationship Diagram (`ERD_BinusMarketplace.png` dan `ERD_BinusMarketplace.md`).
+- `ERD/ERD_BinusMarketplace.png`: Dokumen Entity Relationship Diagram.
 
 ## Cara Menjalankan Lokal
 
